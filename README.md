@@ -1,4 +1,35 @@
 # Syncing LDAP groups
+
+> **Repository status:** this is currently an OpenShift 4.x LDAP group-sync
+> reference and manifest collection, not a finished Ansible role. The standard
+> role directories are present, but `tasks/main.yml`, `defaults/main.yml` and
+> the other role entry points do not yet implement the sync, and `meta/main.yml`
+> still contains Ansible Galaxy template values. Do not apply it to a cluster
+> without reviewing and adapting every manifest.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `files/` | Example LDAP sync configuration and OpenShift manifests for the service account, cluster role and binding, config map, cron job, RFC 2307, Active Directory and augmented Active Directory schemas. |
+| `report/` | A separate reporting area with its own README, inventory, site playbook, validation notes and sample HTML report. |
+| `tasks/`, `defaults/`, `vars/`, `handlers/`, `meta/`, `tests/` | Ansible role scaffold; implementation is pending. |
+
+## Before using the manifests
+
+1. Confirm the procedure against the documentation for your exact OpenShift
+   Container Platform version; the procedure below was written around OCP 4.9.
+2. Replace every example directory URL, base DN, bind DN, filter and namespace.
+3. Create LDAP bind credentials and CA material as cluster secrets/config maps;
+   never commit real passwords, tokens or private keys to this repository.
+4. Review the cluster-scoped RBAC and test first in a disposable cluster with
+   cluster-admin approval.
+5. Run a one-off, reviewed sync before enabling the cron job, and verify the
+   resulting OpenShift groups and memberships.
+
+This documentation does not claim the manifests have been validated against a
+current cluster.
+
 Playbook for sync groups (RBAC) for OCP 4.x
 
 As an administrator, you can use groups to manage users, change their permissions, and enhance collaboration. Your organization may have already created user groups and stored them in an LDAP server. OpenShift Container Platform can sync those LDAP records with internal OpenShift Container Platform records, enabling you to manage your groups in one place. OpenShift Container Platform currently supports group sync with LDAP servers using three common schemas for defining group membership: RFC 2307, Active Directory, and augmented Active Directory.
